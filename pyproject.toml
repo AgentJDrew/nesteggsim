@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nesteggsim"
+version = "0.1.0"
+description = "A rigorous, honest Monte Carlo retirement / decumulation simulator"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "Andrew Lazzeroni", email = "andrewlazz8@gmail.com" },
+]
+keywords = [
+    "retirement-planning",
+    "monte-carlo-simulation",
+    "financial-planning",
+    "decumulation",
+    "safe-withdrawal-rate",
+    "sequence-of-returns-risk",
+    "quantitative-finance",
+    "personal-finance",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "pandas>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/AgentJDrew/nesteggsim"
+Repository = "https://github.com/AgentJDrew/nesteggsim"
+Issues = "https://github.com/AgentJDrew/nesteggsim/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nesteggsim"]
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules --cov=nesteggsim --cov-report=term-missing"
+testpaths = ["tests", "src/nesteggsim"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "N"]
+ignore = ["N806"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["nesteggsim"]
