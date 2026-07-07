@@ -45,6 +45,11 @@ class SequenceComparisonResult:
     forward_terminal_balance, reversed_terminal_balance:
         Convenience scalars: the (single-path) terminal balance under each
         ordering.
+    forward_balance_path, reversed_balance_path:
+        The full per-period balance trajectory for each ordering, of length
+        ``n_periods + 1`` (index 0 is the starting balance). Useful for
+        plotting the two diverging wealth curves; the last element equals
+        the corresponding ``*_terminal_balance``.
     mean_return:
         The arithmetic mean per-period return of the (order-independent)
         return set, included so the "same average, different outcome"
@@ -55,6 +60,8 @@ class SequenceComparisonResult:
     reversed_result: SimulationResult
     forward_terminal_balance: float
     reversed_terminal_balance: float
+    forward_balance_path: np.ndarray
+    reversed_balance_path: np.ndarray
     mean_return: float
 
     def difference(self) -> float:
@@ -131,5 +138,7 @@ def reverse_sequence_comparison(
         reversed_result=reversed_result,
         forward_terminal_balance=float(forward_output.balances[0, -1]),
         reversed_terminal_balance=float(reversed_output.balances[0, -1]),
+        forward_balance_path=forward_output.balances[0].copy(),
+        reversed_balance_path=reversed_output.balances[0].copy(),
         mean_return=float(np.mean(returns)),
     )

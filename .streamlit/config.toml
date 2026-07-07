@@ -1,0 +1,17 @@
+# Custom dark theme for the nesteggsim dashboard.
+# One refined accent (emerald #10b981 -- growth / money), a deep GitHub-dark
+# canvas, and a clean Inter typeface. Deliberately NOT default-Streamlit-gray.
+
+[theme]
+base = "dark"
+primaryColor = "#10b981"            # emerald accent -- growth, money
+backgroundColor = "#0e1117"          # deep canvas
+secondaryBackgroundColor = "#161b22" # sidebar / cards
+textColor = "#e6edf3"                # soft off-white
+font = "sans serif"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

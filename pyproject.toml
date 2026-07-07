@@ -43,11 +43,20 @@ dependencies = [
 
 [project.optional-dependencies]
 pandas = ["pandas>=1.5"]
+# Optional interactive dashboard. The CORE library is numpy-only; streamlit
+# and plotly are NEVER core dependencies. Install with: pip install -e ".[app]"
+app = [
+    "streamlit>=1.40",
+    "plotly>=5.18",
+]
 dev = [
     "pytest>=7.4",
     "pytest-cov>=4.1",
     "ruff>=0.4",
     "pandas>=1.5",
+    # plotly (not streamlit) is in dev so the dashboard-figure smoke test can
+    # build every Plotly figure in CI without pulling the Streamlit runtime.
+    "plotly>=5.18",
 ]
 
 [project.urls]
@@ -71,4 +80,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "N"]
 ignore = ["N806"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["nesteggsim"]
+# `figures` and `dashboard` are local modules under app/ (not installed
+# packages); mark them first-party so the dashboard's local imports sort
+# with the nesteggsim import group.
+known-first-party = ["nesteggsim", "figures", "dashboard"]

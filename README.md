@@ -42,6 +42,34 @@ first-class citizen, not an afterthought.
 - **Two return models, not one.** Most i.i.d.-normal Monte Carlo tools understate fat tails and
   ignore autocorrelation. This package also supports block-bootstrap resampling of a real
   historical return series, which preserves both.
+- **Optional interactive dashboard.** A Streamlit + Plotly front-end ([`app/`](app/)) turns the
+  library into a live tool -- drag the sidebar sliders and watch a wealth **fan chart**, a
+  success-probability gauge, a terminal-balance histogram, and the sequence-risk comparison all
+  update. The core library stays numpy-only; the dashboard is a separate optional extra.
+
+## Live demo
+
+The dashboard is a self-contained Streamlit app that imports `nesteggsim`. Run it locally:
+
+```bash
+pip install -e ".[app]"       # installs streamlit + plotly on top of the core lib
+streamlit run app/dashboard.py
+```
+
+**One-click deploy:** point [Streamlit Community Cloud](https://share.streamlit.io) at a fork of
+this repo with `app/dashboard.py` as the entry point (it reads `app/requirements.txt`
+automatically) and it deploys for free -- no server to manage.
+
+**What you see:** a wide dark dashboard (custom emerald-on-charcoal theme, not default-Streamlit
+gray) with a sidebar of inputs (starting balance, withdrawal strategy + rate, horizon, return
+model i.i.d.-vs-bootstrap with mean/vol, allocation / glide path). Up top, four `st.metric`
+cards -- success probability, and the 10th / 50th / 90th terminal-balance percentiles. The
+centerpiece is the **percentile fan chart** of simulated wealth (median line + translucent
+10-90 and 25-75 bands). Below it, a Plotly **success gauge** and a **terminal-balance
+histogram** side by side, then the **safe-withdrawal-rate solver** (move the target slider,
+read the solved rate), and finally the **sequence-of-returns comparison** (crash-in-year-1 vs
+crash-in-year-5, same returns, side-by-side wealth curves). Everything recomputes as you change
+inputs.
 
 ## Quickstart
 
@@ -206,8 +234,9 @@ that produced it, ask what it's hiding.
   precision, proving no hidden costs or fees (`TestCriterionGZeroWithdrawalJustCompounds`).
 
 Plus 100+ additional unit tests across every module (input validation, edge cases, glide paths,
-stochastic inflation, guardrail cut/raise mechanics, block-bootstrap structure). **122 tests,
-100% statement coverage, ruff clean, zero bandit findings.**
+stochastic inflation, guardrail cut/raise mechanics, block-bootstrap structure) and a dashboard
+smoke test that builds every Plotly figure and serializes it to JSON (what Streamlit does under
+the hood). **130 tests, 100% core statement coverage, ruff clean, zero bandit findings.**
 
 ## Install
 
@@ -216,11 +245,15 @@ git clone https://github.com/AgentJDrew/nesteggsim.git
 cd nesteggsim
 python -m venv .venv
 .venv/Scripts/activate   # or `source .venv/bin/activate` on macOS/Linux
-pip install -e ".[dev]"
+pip install -e ".[dev]"    # core + test tooling
 pytest
 ```
 
-Requires Python 3.10+. Core dependency: NumPy only. Optional: pandas (for return-series input).
+Requires Python 3.10+. **Core dependency: NumPy only.** Optional extras:
+
+- `pip install -e ".[pandas]"` -- pandas, for passing a return series as a DataFrame/Series.
+- `pip install -e ".[app]"` -- streamlit + plotly, for the interactive dashboard. These are
+  **never** core dependencies; the library itself imports neither.
 
 ## API surface
 

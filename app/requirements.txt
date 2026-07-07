@@ -1,0 +1,11 @@
+# Dependencies for the nesteggsim Streamlit dashboard.
+# Used by Streamlit Community Cloud (which installs from requirements.txt).
+# The core nesteggsim library itself depends ONLY on numpy; streamlit and
+# plotly are needed just for this optional dashboard.
+#
+# For local use you can instead run:  pip install -e ".[app]"
+
+nesteggsim @ git+https://github.com/AgentJDrew/nesteggsim.git
+streamlit>=1.40
+plotly>=5.18
+numpy>=1.24
